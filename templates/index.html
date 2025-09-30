@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas Naturales</title>
+</head>
+<body>
+    <h1>Reservas Naturales</h1>
+    <div>
+        <h2>Reservas por provincias</h2>
+        <label for="provincia">Ingrese provincia:</label>
+        <input type="text" id="provincia" name="provincia" placeholder="santa_fe, entre_rios...">
+        <button onclick="consultarProvincia()" >Buscar</button>
+    </div>
+    <div>
+        <h2>Ver todas las jurisdicciones</h2>
+        
+        <button onclick="consultarTodas()" >Mostrar</button>
+    </div>
+    
+  <div id="resultados">
+        <h3>Resultados:</h3>
+        <pre id="output">Aquí aparecerán los datos...</pre>
+    </div>
+    
+<script>
+
+    const API_URL = "http://127.0.0.1:5000";
+
+    async function consultarTodas(){
+        try{
+            let response = await fetch(`${API_URL}/reservas/`);
+            let data = await response.json();
+            document.getElementById("output").textContent  = JSON.stringify(data, null, 2);
+        } catch (error) {
+            document.getElementById("output").textContent = "Error al consultar API";
+        }
+    }
+            
+    async function consultarProvincia() {
+            let provincia = document.getElementById("provincia").value.trim().toLowerCase();
+            if (!provincia) {
+                alert("Ingresá un nombre de provincia (ejemplo: santa_fe)");
+                return;
+            }
+            try {
+                let response = await fetch(`${API_URL}/reservas/${provincia}`);
+                let data = await response.json();
+                document.getElementById("output").textContent  = JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById("output").textContent = "Error al consultar API.";
+            }
+        }
+        
+</script>
+</body>
+</html>
